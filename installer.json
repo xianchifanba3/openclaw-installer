@@ -1,0 +1,108 @@
+{
+  // 这个文件现在支持写注释，保存后可直接给安装器读取。
+  "version": 1,
+
+  "install": {
+    // true = 只检查环境，不安装。
+    "checkOnly": false,
+    // true = 即使已安装也强制重装。
+    "forceInstall": false,
+    // true = 只预演，不真正执行。
+    "dryRun": false,
+    // Linux 上建议保留 true，尽量减少交互。
+    "nonInteractive": true
+  },
+
+  "node": {
+    // 没装 Node.js 或版本不够时自动处理。
+    "autoInstall": true
+  },
+
+  "openclaw": {
+    // 一般保持默认最新版本即可。
+    "package": "openclaw@latest",
+
+    // true = 安装后立刻做 `openclaw onboard` 初始化。
+    // 默认建议保持 true，这样不会停在“只下载 CLI”这一步。
+    // 只有你明确只想先装 CLI 时，才改成 false。
+    "runOnboard": true,
+
+    // 只有 runOnboard=true 时才有意义。
+    // true = 顺手安装后台服务，更接近装完即可用。
+    "installDaemon": true,
+
+    // OpenClaw 工作目录。
+    "workspace": "~/.openclaw/workspace",
+
+    // true = onboard 前重置部分状态；不需要就保持 false。
+    "reset": false,
+
+    // 本机模式。
+    "mode": "local",
+    "flow": "quickstart",
+
+    // skip = 暂时跳过认证。
+    // 如果你想在这里直接配 Key，可改成如 openai-api-key。
+    "authChoice": "skip",
+
+    // 本地 gateway 默认端口。
+    "gatewayPort": 18789,
+
+    // loopback 代表只有本机能访问，更安全。
+    "gatewayBind": "loopback",
+
+    // token = Gateway 需要令牌访问，更适合默认安全配置。
+    "gatewayAuth": "token",
+
+    // true = 如果没有手动提供 token，就自动生成一个本地 token。
+    "gatewayAutoGenerateToken": true,
+
+    // 和 Tailscale 有关；不用就保持 false。
+    "tailscaleResetOnExit": false,
+
+    // 某些高风险选择才需要打开；平时保持 false。
+    "acceptRisk": false,
+
+    // true = 明确跳过 daemon 安装。
+    // 不能和 installDaemon=true 同时开启。
+    "skipDaemon": false,
+
+    // daemon 使用什么运行时，通常保持 node。
+    "daemonRuntime": "node",
+
+    // npm / pnpm / bun，通常用 npm。
+    "nodeManager": "npm",
+
+    // 这些跳过项主要是为了让初始化既可用又尽量省事。
+    "skipChannels": true,
+    "skipSkills": false,
+    "skipHealth": false,
+    "skipUI": false,
+
+    // true = 让 onboard 打印 JSON 结果；一般手动使用时不需要。
+    "jsonOutput": false,
+
+    // 额外透传给 `openclaw onboard` 的原始参数。
+    // 不确定用途时就留空。
+    "extraArgs": [],
+
+    // 执行 onboard 时额外注入的环境变量。
+    // 例如：{ "HTTP_PROXY": "http://127.0.0.1:7890" }
+    "env": {},
+
+    // 安装并完成 onboard 后，额外执行 `openclaw config set`。
+    // 例如：[{ "path": "gateway.port", "value": 18789 }]
+    "configValues": [],
+
+    // 安装完成后再做一次配置合法性检查。
+    "validateConfig": true,
+
+    // 安装完成后输出当前状态，方便确认是否真的可用。
+    "checkStatus": true,
+
+    // 可选：安装完成后执行 doctor。
+    "runDoctor": false,
+    "doctorRepair": false,
+    "doctorForce": false
+  }
+}
