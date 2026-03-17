@@ -9,7 +9,7 @@
     "forceInstall": false,
     // true = 只预演，不真正执行。
     "dryRun": false,
-    // Linux 上建议保留 true，尽量减少交互。
+    // Linux 更常用；这里保留 true 也不会有问题。
     "nonInteractive": true
   },
 
@@ -21,6 +21,49 @@
   "openclaw": {
     // 一般保持默认最新版本即可。
     "package": "openclaw@latest",
+
+    // 下面这组“模型 / 远端接入”字段，通常是你最先要改的部分。
+    // 如果你想让空环境装完后就能直接聊天，不要把 authChoice 保持为 skip。
+    // 本地 provider 当前支持：
+    // skip
+    // openai-api-key / anthropic-api-key / openrouter-api-key / gemini-api-key / mistral-api-key
+    // ai-gateway-api-key / moonshot-api-key / kimi-code-api-key / zai-api-key / minimax-api-key
+    // opencode-zen-api-key / opencode-go-api-key / custom-api-key
+    // remote 不是 authChoice 的值；要走远端，请把 mode 改成 remote，并填写 remoteUrl + remoteToken。
+    // custom-api-key 额外需要：customApiKey + customBaseUrl + customModelId。
+    "authChoice": "skip",
+
+    // 密钥输入方式：
+    // ref = 引用环境变量，最适合脚本和自动化
+    // inline = 直接把 key 写进 installer.json
+    // prompt = onboarding 时交互输入，通常需要 nonInteractive=false
+    "secretInputMode": "ref",
+
+    // 按 authChoice 选择性补充对应字段；下面这些是常见写法示例，默认先留在注释里：
+    // "openaiApiKey": "${OPENAI_API_KEY}",
+    // "anthropicApiKey": "${ANTHROPIC_API_KEY}",
+    // "openrouterApiKey": "${OPENROUTER_API_KEY}",
+    // "geminiApiKey": "${GEMINI_API_KEY}",
+    // "mistralApiKey": "${MISTRAL_API_KEY}",
+    // "aiGatewayApiKey": "${AI_GATEWAY_API_KEY}",
+    // "moonshotApiKey": "${MOONSHOT_API_KEY}",
+    // "kimiCodeApiKey": "${KIMI_CODE_API_KEY}",
+    // "zaiApiKey": "${ZAI_API_KEY}",
+    // "minimaxApiKey": "${MINIMAX_API_KEY}",
+    // "opencodeZenApiKey": "${OPENCODE_ZEN_API_KEY}",
+    // "opencodeGoApiKey": "${OPENCODE_GO_API_KEY}",
+    // "customApiKey": "${CUSTOM_API_KEY}",
+    // "customBaseUrl": "https://your-provider.example/v1",
+    // "customModelId": "your-model-id",
+
+    // local = 当前机器本地运行。
+    // remote = 连接已存在的远端 OpenClaw；此时通常不再填写本地 provider key。
+    "mode": "local",
+    "flow": "quickstart",
+
+    // remote 模式常见示例：
+    // "remoteUrl": "https://your-openclaw-server",
+    // "remoteToken": "${OPENCLAW_REMOTE_TOKEN}",
 
     // true = 安装后立刻做 `openclaw onboard` 初始化。
     // 默认建议保持 true，这样不会停在“只下载 CLI”这一步。
@@ -37,14 +80,6 @@
     // true = onboard 前重置部分状态；不需要就保持 false。
     "reset": false,
 
-    // 本机模式。
-    "mode": "local",
-    "flow": "quickstart",
-
-    // skip = 暂时跳过认证。
-    // 如果你想在这里直接配 Key，可改成如 openai-api-key。
-    "authChoice": "skip",
-
     // 本地 gateway 默认端口。
     "gatewayPort": 18789,
 
@@ -60,8 +95,9 @@
     // 和 Tailscale 有关；不用就保持 false。
     "tailscaleResetOnExit": false,
 
-    // 某些高风险选择才需要打开；平时保持 false。
-    "acceptRisk": false,
+    // 当前 OpenClaw 在 nonInteractive=true 时，通常要求显式接受这项确认。
+    // 如果你希望脚本自动把 onboarding 跑完，建议保持 true。
+    "acceptRisk": true,
 
     // true = 明确跳过 daemon 安装。
     // 不能和 installDaemon=true 同时开启。
